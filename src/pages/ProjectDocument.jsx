@@ -15,9 +15,9 @@ export default function ProjectDocument({
     doc.current?.scrollTo({ top: 0 });
   }, [p.slug]);
   const tabs = [
-    ["overview", "项目概述"],
+    ["overview", "项目与职责"],
     ["system", "系统设计"],
-    ["evidence", "验证范围"],
+    ["evidence", "成果与验证"],
   ];
   return (
     <article className="document" ref={doc}>
@@ -28,12 +28,20 @@ export default function ProjectDocument({
       <p className="document-en">{p.englishTitle}</p>
       <div className="project-meta">
         <div>
-          <span className="eyebrow">TYPE / 项目方向</span>
-          <strong>{p.category}</strong>
+          <span className="eyebrow">ROLE / 个人职责</span>
+          <strong>{p.role}</strong>
         </div>
         <div>
           <span className="eyebrow">STATUS / 当前状态</span>
           <strong>{p.status}</strong>
+        </div>
+        <div>
+          <span className="eyebrow">PERIOD / 项目时间</span>
+          <strong>{p.period}</strong>
+        </div>
+        <div>
+          <span className="eyebrow">RECOGNITION / 团队成果</span>
+          <strong>{p.achievement}</strong>
         </div>
       </div>
       <div
@@ -80,33 +88,48 @@ export default function ProjectDocument({
       >
         {tab === "overview" ? (
           <>
-            <p className="document-summary">{p.summary}</p>
+            <p className="document-summary">{p.subtitle}</p>
             <h2>项目背景</h2>
             <p>{p.background}</p>
-            <h2>核心功能</h2>
+            <h2>我负责的工作</h2>
             <div className="feature-list">
-              {p.features.map((f) => (
+              {p.contributions.map((f) => (
                 <section key={f.title}>
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
                 </section>
               ))}
             </div>
-            <h2>项目亮点</h2>
+            <h2>完成的成果</h2>
             <ul className="highlights">
-              {p.highlights.map((t) => (
+              {p.results.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            {p.teamIntro && (
+              <details className="team-intro">
+                <summary>团队项目完整介绍</summary>
+                <p>{p.teamIntro}</p>
+              </details>
+            )}
           </>
         ) : tab === "system" ? (
           <>
-            <h2>技术栈</h2>
+            <h2>系统技术栈</h2>
             <ul className="tags">
               {p.stack.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            <h2>关键实现</h2>
+            <div className="feature-list">
+              {p.features.map((entry) => (
+                <section key={entry.title}>
+                  <h3>{entry.title}</h3>
+                  <p>{entry.text}</p>
+                </section>
+              ))}
+            </div>
             <h2>系统协作流程</h2>
             <ol className="process">
               {(p.process || p.features).map((step, i) => (
@@ -121,12 +144,20 @@ export default function ProjectDocument({
                 </li>
               ))}
             </ol>
+            <h2>工程取舍</h2>
+            <ul className="highlights">
+              {p.highlights.map((entry) => <li key={entry}>{entry}</li>)}
+            </ul>
           </>
         ) : (
           <>
+            <h2>验证结果与交付</h2>
+            <ul className="highlights">
+              {p.results.map((entry) => <li key={entry}>{entry}</li>)}
+            </ul>
             <div className="scope">
               <span className="eyebrow">VERIFICATION BOUNDARY</span>
-              <h2>哪些已经展示，哪些仍需验证</h2>
+              <h2>当前验证范围</h2>
               <p>{p.scope}</p>
             </div>
             <h2>素材与证据</h2>
@@ -135,9 +166,6 @@ export default function ProjectDocument({
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <p className="source-note">
-              架构图表达设计关系；录屏只证明录制时展示的行为。页面不以方案说明替代完整测试结论。
-            </p>
           </>
         )}
       </section>

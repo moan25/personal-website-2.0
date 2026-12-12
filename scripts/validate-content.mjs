@@ -32,6 +32,12 @@ function asset(p) {
 }
 if (!site.name || !Array.isArray(site.headline) || !site.headline.length)
   errors.push("网站名称或首页标题缺失");
+for (const key of ["owner", "intro", "about", "education", "focus"])
+  if (typeof site[key] !== "string" || !site[key].trim())
+    errors.push(`个人介绍缺少 ${key}`);
+if (!Array.isArray(site.capabilities) || !site.capabilities.length ||
+    site.capabilities.some((entry) => !entry?.title || !entry?.text))
+  errors.push("个人能力说明缺少标题或正文");
 if (!Array.isArray(projects)) throw new Error("projects.json 必须是数组");
 for (const project of projects) {
   for (const key of [
@@ -45,6 +51,10 @@ for (const project of projects) {
     "cover",
     "coverAlt",
     "background",
+    "scope",
+    "period",
+    "role",
+    "achievement",
   ])
     if (typeof project[key] !== "string" || !project[key].trim())
       errors.push(`${project.slug}: 缺少 ${key}`);
@@ -54,9 +64,15 @@ for (const project of projects) {
   )
     errors.push(`slug 无效或重复: ${project.slug}`);
   slugs.add(project.slug);
-  for (const key of ["tags", "stack", "features", "highlights", "media"])
+  for (const key of ["tags", "stack", "features", "highlights", "media", "contributions", "results"])
     if (!Array.isArray(project[key]))
       errors.push(`${project.slug}: ${key} 必须是数组`);
+  if (!project.contributions?.length ||
+      project.contributions.some((entry) => !entry?.title || !entry?.text))
+    errors.push(`${project.slug}: 个人职责缺少标题或正文`);
+  if (!project.results?.length ||
+      project.results.some((entry) => typeof entry !== "string" || !entry.trim()))
+    errors.push(`${project.slug}: 项目成果缺失或无效`);
   asset(project.cover);
   if (project.coverFull) asset(project.coverFull);
   for (const v of project.coverVariants || []) {

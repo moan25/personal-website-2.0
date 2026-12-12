@@ -11,7 +11,8 @@ export default function Search({
     (p) =>
       (!bookmarks || saved.includes(p.slug)) &&
       (category === "all" || p.category === category) &&
-      [p.title, p.summary, ...p.tags, ...p.stack]
+      [p.title, p.subtitle, p.summary, p.role, p.achievement, ...p.tags, ...p.stack,
+        ...p.contributions.map((entry) => `${entry.title} ${entry.text}`), ...p.results]
         .join(" ")
         .toLowerCase()
         .includes(query.toLowerCase()),
@@ -23,7 +24,7 @@ export default function Search({
         <input
           autoFocus
           type="search"
-          placeholder="标题、技术栈或关键词"
+          placeholder="项目、个人职责或技术关键词"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -53,7 +54,7 @@ export default function Search({
               <strong>{p.title}</strong>
               <span>{p.summary}</span>
               <span className="search-tags">
-                {p.stack.slice(0, 4).join(" / ")}
+                {p.role}
               </span>
             </span>
             <span>↗</span>

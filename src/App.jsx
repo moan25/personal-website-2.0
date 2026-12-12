@@ -17,12 +17,12 @@ function parseRoute() {
   return m ? { view: "project", slug: m[1] } : { view: "404" };
 }
 export default function App() {
-  const [projects, setProjects] = useState(null),
+  const [content, setContent] = useState(null),
     [error, setError] = useState("");
   const reload = () => {
     setError("");
     loadContent()
-      .then(setProjects)
+      .then(setContent)
       .catch((e) => setError(e.message));
   };
   useEffect(reload, []);
@@ -37,16 +37,16 @@ export default function App() {
         </button>
       </main>
     );
-  if (!projects)
+  if (!content)
     return (
       <main className="error-page" role="status">
         <span className="loader" />
         <h1>正在打开项目档案</h1>
       </main>
     );
-  return <Workbench projects={projects} />;
+  return <Workbench projects={content.projects} site={content.site} />;
 }
-function Workbench({ projects }) {
+function Workbench({ projects, site }) {
   const [route, setRoute] = useState(parseRoute),
     [lane, setLane] = useState(() =>
       Math.max(
@@ -106,9 +106,13 @@ function Workbench({ projects }) {
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
-    document.title = `${detail ? projects[lane].title : route.view === "media" ? "影像记录" : route.view === "about" ? "关于项目档案" : "项目档案"} · FIELDNOTES`;
+    document.title = `${detail ? projects[lane].title : route.view === "media" ? "项目影像" : route.view === "about" ? "关于我" : site.focus.replace("求职方向：", "")} · ${site.owner}`;
+    document.querySelector('meta[name="description"]')?.setAttribute(
+      "content",
+      detail ? projects[lane].summary : site.intro,
+    );
     if (route.view !== "home") main.current?.focus({ preventScroll: true });
-  }, [route, lane]);
+  }, [route, lane, site, detail, projects]);
   function select(axis, value) {
     if (axis === "lane") setLane((v) => wrap(v + value, projects.length));
     else if (axis === "row")
@@ -180,7 +184,7 @@ function Workbench({ projects }) {
   }
   function exportProject() {
     const p = projects[lane];
-    const txt = `${p.title}\n${p.subtitle}\n\n${p.summary}\n\n项目背景\n${p.background}\n\n核心功能\n${p.features.map((f) => `${f.title}\n${f.text}`).join("\n\n")}\n\n技术栈\n${p.stack.join(" / ")}\n\n验证范围\n${p.scope}\n`;
+    const txt = `${p.title}\n${p.subtitle}\n${p.period}\n${p.achievement}\n\n${p.summary}\n\n项目背景\n${p.background}\n\n个人职责：${p.role}\n${p.contributions.map((entry) => `${entry.title}\n${entry.text}`).join("\n\n")}\n\n项目成果\n${p.results.join("\n")}\n\n系统功能\n${p.features.map((f) => `${f.title}\n${f.text}`).join("\n\n")}\n\n系统技术栈\n${p.stack.join(" / ")}\n\n验证范围\n${p.scope}\n${p.teamIntro ? `\n团队项目介绍\n${p.teamIntro}\n` : ""}`;
     const blob = new Blob(["\ufeff", txt], {
         type: "text/plain;charset=utf-8",
       }),
@@ -221,13 +225,13 @@ function Workbench({ projects }) {
         />
       )}
       <header className="header">
-        <a className="brand" href="#/" title="项目档案首页">
+        <a className="brand" href="#/" title={`${site.owner}的项目档案首页`}>
           <strong>
             FIELDNOTES<span aria-hidden="true">↗</span>
           </strong>
           <span>PERSONAL PROJECT ARCHIVE</span>
           <small>
-            项目档案 <b>2.0</b>
+            {site.owner} · 项目档案 <b>2.0</b>
           </small>
         </a>
         <nav aria-label="主导航">
@@ -244,7 +248,7 @@ function Workbench({ projects }) {
             href="#/about"
             aria-current={route.view === "about" ? "page" : undefined}
           >
-            关于
+            关于我
           </a>
           <button
             onClick={() => setModal({ type: "saved" })}
@@ -292,7 +296,7 @@ function Workbench({ projects }) {
                 ))}
               </ul>
               <a className="access" href={`#/project/${p.slug}`}>
-                读取项目档案 <span>↗</span>
+                查看项目与个人职责 <span>↗</span>
               </a>
             </section>
             <div className="selected-media">
@@ -408,11 +412,11 @@ function Workbench({ projects }) {
         ) : route.view === "media" ? (
           <MediaLibrary projects={projects} onMedia={openMedia} />
         ) : (
-          <About projects={projects} />
+          <About projects={projects} site={site} />
         )}
       </div>
       <footer className="footer">
-        <span>个人项目 · 资料选编</span>
+        <span>{site.owner} · AI 应用与智能体实践</span>
         <span>
           {isArchive
             ? "← → 切换项目 / ↑ ↓ 切换影像"

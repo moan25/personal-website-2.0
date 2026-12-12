@@ -142,6 +142,28 @@
 .document-summary {
   font-weight: 500;
 }
+.team-intro {
+  margin-top: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.team-intro summary {
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  min-height: 44px;
+  align-content: center;
+}
+.team-intro summary:hover {
+  color: var(--accent);
+}
+.team-intro summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.team-intro p {
+  margin-top: 12px;
+}
 .feature-list section {
   padding: 14px 0;
   border-top: 1px solid var(--line);

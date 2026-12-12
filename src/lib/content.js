@@ -16,9 +16,13 @@ export function writeLocal(key, value) {
   }
 }
 export async function loadContent() {
-  const res = await fetch(asset("content/projects.json"));
-  if (!res.ok) throw new Error("项目资料暂时无法载入");
-  const items = await res.json();
+  const responses = await Promise.all([
+    fetch(asset("content/projects.json")),
+    fetch(asset("content/site.json")),
+  ]);
+  if (responses.some((res) => !res.ok))
+    throw new Error("项目资料暂时无法载入");
+  const [items, site] = await Promise.all(responses.map((res) => res.json()));
   const strings = [
     "slug",
     "title",
@@ -30,8 +34,11 @@ export async function loadContent() {
     "cover",
     "scope",
     "background",
+    "period",
+    "role",
+    "achievement",
   ];
-  const arrays = ["stack", "tags", "features", "highlights", "media"];
+  const arrays = ["stack", "tags", "features", "highlights", "media", "contributions", "results"];
   if (
     !Array.isArray(items) ||
     !items.length ||
@@ -41,6 +48,10 @@ export async function loadContent() {
         strings.some((k) => typeof p[k] !== "string" || !p[k].trim()) ||
         arrays.some((k) => !Array.isArray(p[k])) ||
         !p.media.length ||
+        !p.contributions.length ||
+        !p.results.length ||
+        p.contributions.some((entry) => !entry?.title || !entry?.text) ||
+        p.results.some((result) => typeof result !== "string" || !result.trim()) ||
         p.media.some(
           (m) =>
             !m ||
@@ -54,7 +65,17 @@ export async function loadContent() {
     )
   )
     throw new Error("项目数据不完整，请检查项目配置后重试");
-  return items;
+  if (
+    !site ||
+    ["name", "owner", "intro", "about", "education", "focus"].some(
+      (key) => typeof site[key] !== "string" || !site[key].trim(),
+    ) ||
+    !Array.isArray(site.capabilities) ||
+    !site.capabilities.length ||
+    site.capabilities.some((entry) => !entry?.title || !entry?.text)
+  )
+    throw new Error("个人介绍暂时无法载入，请检查网站配置后重试");
+  return { projects: items, site };
 }
 export function imageProps(media, size = "(max-width: 700px) 94vw, 50vw") {
   return {

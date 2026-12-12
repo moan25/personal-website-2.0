@@ -1,25 +1,31 @@
-export default function About({ projects }) {
+export default function About({ projects, site }) {
   return (
     <main className="page about">
       <div className="page-heading">
         <p className="eyebrow">FIELDNOTES / ABOUT THIS ARCHIVE</p>
-        <h1>从感知，到行动。</h1>
-        <p>记录可被看见、理解与验证的项目实践。</p>
+        <h1>{site.owner}</h1>
+        <p>{site.education}</p>
+        <p>{site.focus}</p>
       </div>
       <div className="about-layout">
         <section>
-          <h2>关于这个项目档案</h2>
-          <p>
-            这里收录我的个人项目，从多模态感知与可穿戴设备，到工业场景的数字孪生与任务编排。通过真实照片、系统设计和演示视频，呈现问题、实现思路与当前验证边界。
-          </p>
-          <p>
-            项目会持续更新。所有条目均区分架构设计、原型演示与完成验证的范围，不把构想包装成已经交付的产品。
-          </p>
+          <h2>AI 应用与智能体开发</h2>
+          <p>{site.about}</p>
+          <h2>我在项目中做什么</h2>
+          <div className="feature-list">
+            {site.capabilities.map((entry) => (
+              <section key={entry.title}>
+                <h3>{entry.title}</h3>
+                <p>{entry.text}</p>
+              </section>
+            ))}
+          </div>
+          <h2>项目实践</h2>
           <div className="about-projects">
             {projects.map((p) => (
               <a key={p.slug} href={`#/project/${p.slug}`}>
                 <span>
-                  <small>{p.englishTitle}</small>
+                  <small>{p.role}</small>
                   {p.title}
                 </span>
                 <span>↗</span>
@@ -29,10 +35,15 @@ export default function About({ projects }) {
         </section>
         <aside>
           <section>
-            <h2>素材说明</h2>
+            <h2>阅读项目</h2>
             <p>
-              项目影像来自原始录屏、演示文稿与项目资料。APP
-              展示已排除带账号及连接信息的页面。立体档案是浏览界面，不是项目硬件的三维模型。
+              项目页按背景、个人职责、系统实现和验证结果展开。可切换标签查看技术细节，也可播放演示或导出项目简介。
+            </p>
+          </section>
+          <section>
+            <h2>影像说明</h2>
+            <p>
+              影像来自项目原始录屏、实物照片与演示文稿。机器人装箱视频为 Unity 仿真，眼镜视频为硬件原型演示；完整验证范围见各项目页。
             </p>
           </section>
           <section>
