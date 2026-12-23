@@ -296,7 +296,7 @@ function Workbench({ projects, site }) {
                 ))}
               </ul>
               <a className="access" href={`#/project/${p.slug}`}>
-                查看项目与个人职责 <span>↗</span>
+                {p.play ? "查看项目与在线试玩" : "查看项目与个人职责"} <span>↗</span>
               </a>
             </section>
             <div className="selected-media">
@@ -354,7 +354,7 @@ function Workbench({ projects, site }) {
           </main>
         ) : detail ? (
           <main className="detail">
-            <div className="object-actions">
+            <div className={p.play ? "object-actions game-record" : "object-actions"}>
               <a className="text-button" href="#/">
                 ← 返回项目总览 <small>ESC</small>
               </a>

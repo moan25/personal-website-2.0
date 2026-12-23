@@ -610,5 +610,114 @@
       }
     ],
     "coverFull": "media/glasses/prototype-full.webp"
+  },
+  {
+    "slug": "bone-court",
+    "code": "BC",
+    "title": "骸骨王庭",
+    "subtitle": "一场围绕第三刀展开的横版动作游戏实验。",
+    "englishTitle": "BONE COURT",
+    "category": "游戏设计",
+    "summary": "用 Godot 制作横版动作试玩。玩家扮演披着红围巾的骷髅剑士，在断桥与王庭之间穿行，寻找重劈和招架的时机。",
+    "status": "V0.9 · 可在线试玩",
+    "period": "2026.12",
+    "role": "玩法策划与试玩调校",
+    "achievement": "三间关卡 · 两阶段首领战",
+    "play": "games/bone-court/play.html",
+    "cover": "media/bone-court/crown.webp",
+    "coverFull": "media/bone-court/crown.webp",
+    "coverAlt": "王庭大厅里，骷髅剑士面对展开赤翼的执戟者",
+    "coverPosition": "center 50%",
+    "tags": [
+      "游戏设计",
+      "动作游戏",
+      "AI 辅助创作",
+      "战斗系统"
+    ],
+    "stack": [
+      "Godot 4.8",
+      "GDScript",
+      "2D 动画",
+      "AI 辅助创作"
+    ],
+    "background": "一套三连斩的最后一刀最重，也最容易让玩家来不及躲避。我用三间相连的关卡测试这个选择。玩家先学挥剑，再跨过墓廊，最后面对一位会在半血时展开双翼的执戟者。",
+    "contributions": [
+      {
+        "title": "设计攻击与反击的时机",
+        "text": "我把轻斩、回挑和重劈串成一套连击，让第三刀能击退敌人。玩家可以消耗这次机会追上去，也可以停手准备招架。"
+      },
+      {
+        "title": "通过试玩调整动作",
+        "text": "我根据试玩中发现的剑尖穿地、刀光提前和动作僵硬等问题，逐轮调整动作与判定。AI 辅助编写脚本、生成图集和执行回归测试。"
+      }
+    ],
+    "results": [
+      "完成断桥、墓廊和誓约大厅三个场景，首领有八种攻击。",
+      "在同一场战斗中按 V，可比较手绘风格关键帧与骨骼动画。"
+    ],
+    "features": [
+      {
+        "title": "先读懂对手",
+        "text": "金色预警可以招架，红色区域需要躲避。第二阶段的首领根据距离选择俯冲、羽刃和低空横扫。"
+      },
+      {
+        "title": "把反击窗口留给玩家",
+        "text": "俯冲收招留出 0.82 秒，适合打满三刀。羽雨收招只有 0.45 秒，提前撤步更安全。"
+      },
+      {
+        "title": "让画面跟上判定",
+        "text": "以 120 Hz 运行物理逻辑，按命中时机选择关键帧，冲刺和受击保留骨骼驱动。"
+      }
+    ],
+    "highlights": [
+      "角色按实际移动距离切换跑步姿势，挥剑不重置步态。",
+      "独立记录伤害窗口和动画姿势，便于在练剑场对照调试。"
+    ],
+    "scope": "当前为单人战斗原型，使用键盘操作。录像由脚本驱动实机录制，自动化测试结果来自桌面版本。",
+    "evidence": [
+      "桌面版通过 84 项自动化检查，覆盖关卡通行、攻击判定、招架、追击和动画姿势。"
+    ],
+    "media": [
+      {
+        "id": "bone-court-demo",
+        "type": "video",
+        "src": "media/bone-court/demo.mp4",
+        "poster": "media/bone-court/crown.webp",
+        "title": "从三连斩到赤翼加冕",
+        "caption": "V0.9 实机录像，展示跑跳、剑气、重劈追击及首领的二阶段战斗。",
+        "duration": 20.5,
+        "aspectRatio": "16 / 9"
+      },
+      {
+        "id": "bone-court-strike",
+        "title": "第三刀的落点",
+        "caption": "重劈击中练习靶，金色刀光标出挥剑方向。",
+        "alt": "重劈击中练习靶，金色刀光标出挥剑方向。",
+        "type": "image",
+        "src": "media/bone-court/strike.webp",
+        "width": 1152,
+        "height": 648
+      },
+      {
+        "id": "bone-court-dive",
+        "title": "俯冲前的空隙",
+        "caption": "执戟者升空锁定落点，剑士向侧方避让。",
+        "alt": "执戟者升空锁定落点，剑士向侧方避让。",
+        "type": "image",
+        "src": "media/bone-court/dive.webp",
+        "width": 1152,
+        "height": 648
+      },
+      {
+        "id": "bone-court-rain",
+        "title": "赤羽刑雨",
+        "caption": "第二轮羽刃落向第一轮留下的空隙。",
+        "alt": "第二轮羽刃落向第一轮留下的空隙。",
+        "type": "image",
+        "src": "media/bone-court/rain.webp",
+        "width": 1152,
+        "height": 648
+      }
+    ]
   }
 ]

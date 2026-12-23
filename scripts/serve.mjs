@@ -24,6 +24,8 @@ const types = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".mp4": "video/mp4",
+  ".wasm": "application/wasm",
+  ".pck": "application/octet-stream",
   ".woff2": "font/woff2",
 };
 const server = http.createServer(async (request, response) => {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { asset } from "../lib/content.js";
 import { MediaTile } from "../components/Media.jsx";
 export default function ProjectDocument({
   project: p,
@@ -26,6 +27,15 @@ export default function ProjectDocument({
       </p>
       <h1 tabIndex={-1}>{p.title}</h1>
       <p className="document-en">{p.englishTitle}</p>
+      {p.play && (
+        <section className="game-launch" aria-label="游戏试玩">
+          <a className="solid" href={asset(p.play)} target="_blank" rel="noopener noreferrer">
+            在线试玩 <span>↗</span>
+          </a>
+          <button className="text-button" onClick={() => onMedia(p.media, 0)}>▷ 看实机演示</button>
+          <small>电脑键盘操作 · A / D 移动，空格跳跃，J 连击，E 招架。手机可观看录像。</small>
+        </section>
+      )}
       <div className="project-meta">
         <div>
           <span className="eyebrow">ROLE / 个人职责</span>
@@ -40,7 +50,7 @@ export default function ProjectDocument({
           <strong>{p.period}</strong>
         </div>
         <div>
-          <span className="eyebrow">RECOGNITION / 团队成果</span>
+          <span className="eyebrow">{p.play ? "DEMO / 试玩内容" : "RECOGNITION / 团队成果"}</span>
           <strong>{p.achievement}</strong>
         </div>
       </div>

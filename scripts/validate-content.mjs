@@ -74,6 +74,7 @@ for (const project of projects) {
       project.results.some((entry) => typeof entry !== "string" || !entry.trim()))
     errors.push(`${project.slug}: 项目成果缺失或无效`);
   asset(project.cover);
+  if (project.play) asset(project.play);
   if (project.coverFull) asset(project.coverFull);
   for (const v of project.coverVariants || []) {
     asset(v.src);
