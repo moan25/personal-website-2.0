@@ -99,8 +99,10 @@ export default function ProjectDocument({
         {tab === "overview" ? (
           <>
             <p className="document-summary">{p.subtitle}</p>
-            <h2>项目背景</h2>
-            <p>{p.background}</p>
+            <h2>{p.backgroundTitle || "项目背景"}</h2>
+            {p.background.split("\n\n").map((text, i) => (
+              <p className={p.backgroundTitle ? "story-paragraph" : undefined} key={i}>{text}</p>
+            ))}
             <h2>我负责的工作</h2>
             <div className="feature-list">
               {p.contributions.map((f) => (

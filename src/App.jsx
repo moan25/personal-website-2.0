@@ -184,7 +184,7 @@ function Workbench({ projects, site }) {
   }
   function exportProject() {
     const p = projects[lane];
-    const txt = `${p.title}\n${p.subtitle}\n${p.period}\n${p.achievement}\n\n${p.summary}\n\n项目背景\n${p.background}\n\n个人职责：${p.role}\n${p.contributions.map((entry) => `${entry.title}\n${entry.text}`).join("\n\n")}\n\n项目成果\n${p.results.join("\n")}\n\n系统功能\n${p.features.map((f) => `${f.title}\n${f.text}`).join("\n\n")}\n\n系统技术栈\n${p.stack.join(" / ")}\n\n验证范围\n${p.scope}\n${p.teamIntro ? `\n团队项目介绍\n${p.teamIntro}\n` : ""}`;
+    const txt = `${p.title}\n${p.subtitle}\n${p.period}\n${p.achievement}\n\n${p.summary}\n\n${p.backgroundTitle || '项目背景'}\n${p.background}\n\n个人职责：${p.role}\n${p.contributions.map((entry) => `${entry.title}\n${entry.text}`).join("\n\n")}\n\n项目成果\n${p.results.join("\n")}\n\n系统功能\n${p.features.map((f) => `${f.title}\n${f.text}`).join("\n\n")}\n\n系统技术栈\n${p.stack.join(" / ")}\n\n验证范围\n${p.scope}\n${p.teamIntro ? `\n团队项目介绍\n${p.teamIntro}\n` : ""}`;
     const blob = new Blob(["\ufeff", txt], {
         type: "text/plain;charset=utf-8",
       }),

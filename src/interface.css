@@ -762,3 +762,7 @@ select {
   background: var(--overlay);
   box-shadow: 0 0 12px 5px var(--overlay);
 }
+
+.document .story-paragraph + .story-paragraph {
+  margin-top: .8em;
+}
