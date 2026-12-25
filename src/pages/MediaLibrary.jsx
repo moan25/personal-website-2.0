@@ -6,7 +6,7 @@ export default function MediaLibrary({ projects, onMedia }) {
     [query, setQuery] = useState("");
   const items = projects
     .flatMap((p) =>
-      p.media.map((m) => ({ ...m, project: p.title, slug: p.slug })),
+      [...p.media, ...(p.awardPhotos || [])].map((m) => ({ ...m, project: p.title, slug: p.slug })),
     )
     .filter(
       (m) =>

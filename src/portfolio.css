@@ -1,0 +1,145 @@
+/* FIELDNOTES 3.0 */
+.brand i {font: 600 .86rem var(--sans); color:var(--accent); letter-spacing:0; vertical-align:top}
+.brand > span {font-size:1rem; letter-spacing:.04em; margin-top:6px}
+.brand small {font-size:.8rem; color:var(--muted); letter-spacing:.04em}
+.cv-link {display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 18px; color:var(--bg); background:var(--ink)}
+.cv-link:hover {background:var(--accent);color:var(--paper)}
+.header {padding-top:32px}
+.project-index {position:absolute; display:flex; gap:clamp(12px,2.2vw,40px); left:4%; top:3%; font-size:.86rem}
+.project-index button {color:var(--muted); border-bottom:1px solid var(--line); padding:0 0 4px}
+.project-index small,.flow small {color:var(--accent); margin-right:8px; font:600 .72rem var(--sans)}
+.project-index button:is(:hover,[aria-pressed=true]) {border-color:var(--accent); color:var(--ink); font-weight:600}
+.project-links {display:flex; gap:1.6em; align-items:center; flex-wrap:wrap; margin:25px 0 0 23px; font-size:.875rem}
+.sample-link {display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+.project-links button,.sample-link {padding:0; border-bottom:1px solid var(--line)}
+.callout .status {color:var(--accent); font-size:.96rem; font-weight:600; line-height:1.55}
+.selected-media {top:65%; background:var(--overlay); padding:10px 16px; border-left:2px solid var(--accent)}
+.selected-media .text-button {display:none}
+.tools {display:grid; margin:20px 0}
+.tools > * {text-align:left; padding:14px; border-bottom:1px solid var(--line)}
+/* Contact card shared by the dialog and the profile sidebar. */
+.modal.contact-modal {
+  width: min(558px, calc(100vw - 28px));
+  border: 0;
+}
+.contact-modal .modal-head {
+  position: absolute;
+  inset: 10px 10px auto auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.contact-modal h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.contact-modal .close {font-size: 1.6rem}
+.contact-sheet {
+  container-type: inline-size;
+  padding: clamp(18px, 3vw, 32px) clamp(18px, 3vw, 36px) 10px;
+  color: var(--ink);
+  background: var(--paper);
+  border-top: 4px solid var(--accent);
+}
+.contact-sheet a, .about-layout .contact-sheet a {text-decoration: none}
+.card-mark, .card-links, .card-email, .card-email button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-mark {
+  font: 700 .75rem var(--sans);
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+.card-mark svg, .card-mark span {color: var(--accent)}
+.card-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  column-gap: 16px;
+  align-items: center;
+  margin: 30px 0 18px;
+}
+.card-identity {display: grid; gap: 8px; font-size: 1rem}
+.card-identity strong {font-size: 2.25rem; letter-spacing: .1em; line-height: 1.25}
+.card-identity small {color: var(--muted); line-height: 1.6}
+.card-qr {
+  grid-area: 1 / 2 / 3 / 3;
+  text-align: center;
+  font-size: .75rem;
+  letter-spacing: .06em;
+}
+.card-qr img {margin: 0 auto 8px; background: white}
+.card-email {flex-wrap: wrap; row-gap: 0; margin-top: 9px; font: 1rem var(--sans)}
+.card-email a {overflow-wrap: anywhere; user-select: all}
+.card-email button {padding: 0; font-size: .78rem; gap: 5px; color: var(--accent)}
+.card-links {border-top: 1px solid var(--line); justify-content: space-between; font-size: .875rem}
+.card-links a {display: inline-flex; align-items: center; min-height: 50px}
+.card-links a:last-child {font-weight: 600}
+@container (max-width: 410px) {
+  .card-body {margin: 26px 0 8px; column-gap: 10px}
+  .card-identity {font-size: .88rem}
+  .card-identity strong {font-size: 1.8rem}
+  .card-identity small {font-size: .74rem; text-wrap: pretty}
+  .card-qr {grid-row: 1; font-size: .7rem}
+  .card-qr img {width: 90px; height: 90px}
+  .card-email {grid-column: 1/-1; justify-content: space-between; font-size: .94rem}
+}
+@container (max-width: 255px) {
+  .card-body {display: flex; flex-direction: column; align-items: start; gap: 16px}
+  .card-email {margin-top: 0}
+}
+.timeline {list-style:none; padding:0 0 0 18px; border-left:1px solid var(--line)}
+.timeline li {position:relative; margin:24px 0; line-height:1.8}
+.timeline li:before {content:"";position:absolute;top:6px;left:-22px;width:7px;height:7px;background:var(--accent)}
+.timeline time {display:block;color:var(--accent);font:600 .85rem var(--sans);margin-bottom:8px}
+.timeline button {padding:0;max-width:320px}
+.award-link {display:flex;gap:16px;align-items:center;text-align:left;font-size:.875rem;color:var(--accent);line-height:1.8;padding:8px 0}
+.award-link img {width:96px}
+.flow > div {display:flex;flex-wrap:wrap;gap:5px}
+.flow button {padding:8px 10px;color:var(--ink);font-size:.82rem;border-bottom:1px solid var(--line)}
+.flow button[aria-pressed=true] {background:var(--ink);color:var(--bg)}
+.flow button[aria-pressed=true] small {color:inherit}
+.flow article {background:var(--paper);padding:16px;margin-top:12px;border-left:2px solid var(--accent)}
+.flow article p:first-of-type {color:var(--accent);font-size:.875rem}
+@media(min-width:701px) {
+  .overview {min-height:max(560px,calc(100svh - 205px))}
+  .callout {top:15%}
+  .app:not(.is-detail) .scene:after {background:linear-gradient(90deg,transparent 42%,var(--bg) 56%),linear-gradient(var(--bg),transparent 34%,transparent 65%,var(--bg) 91%); opacity:.96}
+  .callout:before {display:none}
+  .archive-controls {bottom:0}
+  .selected-media {cursor:pointer}
+  .selected-media .text-button {display:block;min-height:24px}
+}
+@media(min-width:701px) and (max-width:1000px) {
+  .header nav {gap:9px;font-size:.8rem}
+  .header {gap:8px}
+  .project-index {top:1%}
+  .overview {min-height:max(650px, calc(100svh - 205px))}
+  .project-links {gap:10px;margin-left:0;font-size:.8rem}
+  .callout {width:44%;right:4%}
+  .selected-media {top:62%}
+}
+@media(max-width:700px) {
+  .header {padding-top:18px;gap:10px}
+  .brand > span {font-size:.9rem}
+  .brand small {font-size:.75rem}
+  .header nav {gap:4px;font-size:.8rem}
+  .header nav button {padding:0 2px}
+  .cv-link {padding:0 10px;min-height:36px}
+  .overview {padding-top:249px;min-height:0}
+  .project-index {left:5%;right:5%;top:0;justify-content:space-between;gap:4px;font-size:.78rem}
+  .project-index small {display:none}
+  .app:not(.is-detail) .scene {top:125px;height:370px}
+  .app:not(.is-detail) .scene:after {background:linear-gradient(var(--bg) 9%,transparent 29%,transparent 49%,var(--bg) 76%);opacity:1}
+  .selected-media {display:none}
+  .callout h1 {margin:6px 0 14px;font-size:clamp(1.35rem,6.4vw,1.8rem)}
+  .summary {margin:12px 0;font-size:.9rem}
+  .callout .status {font-size:.88rem}
+  .project-links {margin:14px 0 0;gap:16px;font-size:.82rem}
+  .archive-controls {margin-top:20px}
+  .overview-tags {margin-top:12px}
+}

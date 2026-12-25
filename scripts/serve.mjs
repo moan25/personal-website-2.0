@@ -9,12 +9,13 @@ const project = path.resolve(
   "..",
 );
 const root = path.join(project, "dist");
-const port = Number(process.env.PORT || 5174);
+const port = Number(process.env.PORT || 5175);
 if (!fs.existsSync(path.join(root, "index.html"))) {
   console.error("Run npm run build before npm start.");
   process.exit(1);
 }
 const types = {
+  ".pdf": "application/pdf",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -43,7 +44,7 @@ const server = http.createServer(async (request, response) => {
       });
       response.end(
         JSON.stringify({
-          app: "fieldnotes-portfolio-v2",
+          app: "fieldnotes-portfolio-v3",
           root: project,
           pid: process.pid,
         }),

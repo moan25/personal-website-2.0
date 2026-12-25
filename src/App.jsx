@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import Contact from "./components/Contact.jsx";
 import ArchiveScene from "./components/ArchiveScene.jsx";
-import OpeningSequence, { shouldPlayOpening } from "./components/OpeningSequence.jsx";
+import OpeningSequence from "./components/OpeningSequence.jsx";
 import Modal from "./components/Modal.jsx";
 import Search from "./components/Search.jsx";
 import { MediaViewer } from "./components/Media.jsx";
@@ -68,7 +69,7 @@ function Workbench({ projects, site }) {
   const [sysReduced, setSysReduced] = useState(
       matchMedia("(prefers-reduced-motion: reduce)").matches,
     ),
-    [boot, setBoot] = useState(() => shouldPlayOpening(prefs.reduced || sysReduced)),
+    [boot, setBoot] = useState(false),
     [bootRevealing, setBootRevealing] = useState(false);
   const reduced = prefs.reduced || sysReduced,
     detail = route.view === "project",
@@ -227,47 +228,17 @@ function Workbench({ projects, site }) {
       <header className="header">
         <a className="brand" href="#/" title={`${site.owner}的项目档案首页`}>
           <strong>
-            FIELDNOTES<span aria-hidden="true">↗</span>
+            FIELDNOTES <i>3.0</i><span aria-hidden="true">↗</span>
           </strong>
-          <span>PERSONAL PROJECT ARCHIVE</span>
-          <small>
-            {site.owner} · 项目档案 <b>2.0</b>
-          </small>
+          <span>梁子恒 · AI 应用与智能体开发</span>
+          <small>厦门理工学院 · 人工智能 · 2027 届</small>
         </a>
         <nav aria-label="主导航">
-          <button onClick={() => setModal({ type: "search" })}>
-            检索档案 <kbd>/</kbd>
-          </button>
-          <a
-            href="#/media"
-            aria-current={route.view === "media" ? "page" : undefined}
-          >
-            影像
-          </a>
-          <a
-            href="#/about"
-            aria-current={route.view === "about" ? "page" : undefined}
-          >
-            关于我
-          </a>
-          <button
-            onClick={() => setModal({ type: "saved" })}
-            title="查看本设备收藏项目"
-          >
-            ＋ 收藏{" "}
-            <span className="nav-count">
-              {String(
-                saved.filter((s) => projects.some((p) => p.slug === s)).length,
-              ).padStart(2, "0")}
-            </span>
-          </button>
-          <button
-            className="settings-button"
-            onClick={() => setModal({ type: "settings" })}
-            aria-label="设置"
-          >
-            ◷ <span>设置</span>
-          </button>
+          <a href="#/">项目档案</a>
+          <a href="#/about">关于我</a>
+          <button onClick={() => setModal({type:"contact"})}>联系我</button>
+          <a className="cv-link" href={site.resume} download="梁子恒_AI_Agent应用开发工程师_2.6_QR2.pdf">下载简历 ↓</a>
+          <button aria-label="更多功能" onClick={() => setModal({type:"tools"})}>•••</button>
         </nav>
       </header>
       <div ref={main} id="main-content" tabIndex={-1}>
@@ -281,6 +252,13 @@ function Workbench({ projects, site }) {
           </main>
         ) : route.view === "home" ? (
           <main className="overview">
+            <div className="project-index" role="group" aria-label="切换项目">
+              {projects.map((project,i) => (
+                <button key={project.slug} aria-pressed={lane === i} onClick={() => setLane(i)}>
+                  <small>0{i+1}</small>{project.shortTitle}
+                </button>
+              ))}
+            </div>
             <section className="callout" key={p.slug}>
               <p className="eyebrow">
                 PROJECT {p.code || String(lane + 1).padStart(2, "0")} /{" "}
@@ -289,15 +267,18 @@ function Workbench({ projects, site }) {
               <h1>{p.title}</h1>
               <div className="callout-rule" />
               <p className="summary">{p.summary}</p>
-              <span className="status">{p.status}</span>
+              <span className="status">{p.achievement}</span>
               <ul className="overview-tags">
                 {p.stack.slice(0, 4).map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-              <a className="access" href={`#/project/${p.slug}`}>
-                {p.play ? "查看项目与在线试玩" : "查看项目与个人职责"} <span>↗</span>
-              </a>
+              <div className="project-links">
+                <a className="cv-link" href={`#/project/${p.slug}`}>{p.play ? "项目与试玩" : "项目详情"} ↗</a>
+                <button onClick={() => openMedia(p.media, row)}>{m.type === "video" ? "播放演示" : "查看图片"}</button>
+                {p.report && <a className="sample-link" href={p.report} target="_blank" rel="noreferrer">示例报告 ↗</a>}
+                {p.awardPhotos?.length > 0 && <button onClick={() => openMedia(p.awardPhotos)}>获奖照片 ↗</button>}
+              </div>
             </section>
             <div className="selected-media">
               <span className="eyebrow">SELECTED RECORD</span>
@@ -412,7 +393,7 @@ function Workbench({ projects, site }) {
         ) : route.view === "media" ? (
           <MediaLibrary projects={projects} onMedia={openMedia} />
         ) : (
-          <About projects={projects} site={site} />
+          <About projects={projects} site={site} onMedia={openMedia} />
         )}
       </div>
       <footer className="footer">
@@ -430,9 +411,23 @@ function Workbench({ projects, site }) {
             setModal(null);
           }}
         >
-          重播开场 ↗
+          观看开场 ↗
         </button>
       </footer>
+      {modal?.type === "contact" && (
+        <Modal className="contact-modal" title="联系梁子恒" onClose={() => setModal(null)}><Contact site={site} /></Modal>
+      )}
+      {modal?.type === "tools" && (
+        <Modal title="档案工具" onClose={() => setModal(null)}>
+          <div className="tools">
+            <button onClick={() => setModal({type:"search"})}>检索档案　/</button>
+            <a href="#/media" onClick={() => setModal(null)}>全部影像 ↗</a>
+            <button onClick={() => setModal({type:"saved"})}>我的收藏　{saved.length}</button>
+            <button onClick={() => setModal({type:"settings"})}>显示设置</button>
+            <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </Modal>
+      )}
       {modal?.type === "media" && (
         <MediaViewer
           key={modal.items[modal.start].id}

@@ -1,6 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { asset } from "../lib/content.js";
 import { MediaTile } from "../components/Media.jsx";
+function Flow({steps}) {
+  const [index, select] = useState(0);
+  const [name,input,output,description] = steps[index];
+  return <section className="flow">
+    <h2>系统执行流程</h2>
+    <div role="group" aria-label="选择执行步骤">
+      {steps.map(([label],i) => <button key={label} aria-pressed={index===i} onClick={() => select(i)}>
+        <small>0{i+1}</small>{label}
+      </button>)}
+    </div>
+    <article aria-live="polite">
+      <h3>{name}</h3>
+      <p>{input} → {output}</p>
+      <p>{description}</p>
+    </article>
+  </section>;
+}
+
 export default function ProjectDocument({
   project: p,
   saved,
@@ -27,6 +45,14 @@ export default function ProjectDocument({
       </p>
       <h1 tabIndex={-1}>{p.title}</h1>
       <p className="document-en">{p.englishTitle}</p>
+      {p.report && <a className="award-link report-link" href={asset(p.report)} target="_blank" rel="noreferrer">
+        <img src={asset(p.cover)} alt="" />
+        <span>打开巡检审计简报 ↗<br/>C2 模板 · 模拟数据</span>
+      </a>}
+      {p.awardPhotos && <button className="award-link" onClick={() => onMedia(p.awardPhotos)}>
+        <img src={p.awardPhotos[0].src} alt="" />
+        <span>{p.achievement}<br/>查看 {p.awardPhotos.length} 张获奖照片 ↗</span>
+      </button>}
       {p.play && (
         <section className="game-launch" aria-label="游戏试玩">
           <a className="solid" href={asset(p.play)} target="_blank" rel="noopener noreferrer">
@@ -127,13 +153,14 @@ export default function ProjectDocument({
           </>
         ) : tab === "system" ? (
           <>
+            {p.flow && <Flow steps={p.flow} />}
             <h2>系统技术栈</h2>
             <ul className="tags">
               {p.stack.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <h2>关键实现</h2>
+            {(!p.flow || p.process) && <><h2>关键实现</h2>
             <div className="feature-list">
               {p.features.map((entry) => (
                 <section key={entry.title}>
@@ -142,7 +169,7 @@ export default function ProjectDocument({
                 </section>
               ))}
             </div>
-            <h2>系统协作流程</h2>
+            {p.process && !p.flow && <><h2>系统协作流程</h2>
             <ol className="process">
               {(p.process || p.features).map((step, i) => (
                 <li key={step.title}>
@@ -155,7 +182,7 @@ export default function ProjectDocument({
                   </div>
                 </li>
               ))}
-            </ol>
+            </ol></>}</>}
             <h2>工程取舍</h2>
             <ul className="highlights">
               {p.highlights.map((entry) => <li key={entry}>{entry}</li>)}
@@ -190,21 +217,22 @@ export default function ProjectDocument({
           导出简介 ↓
         </button>
       </div>
-      <section className="project-media">
-        <div className="section-heading">
-          <h2>影像记录</h2>
-          <span>{p.media.length} RECORDS</span>
-        </div>
-        <div className="media-grid">
-          {p.media.map((m, i) => (
-            <MediaTile
-              key={m.id}
-              media={m}
-              onOpen={() => onMedia(p.media, i)}
-            />
-          ))}
-        </div>
-      </section>
+      {[
+        ["获奖照片", p.awardPhotos, "award-gallery"],
+        ["影像记录", p.media, "project-media"],
+      ].map(([title, items, className]) => items?.length > 0 && (
+        <section className={className} key={className} aria-label={title}>
+          <div className="section-heading">
+            <h2>{title}</h2>
+            <span>{items.length} {className === "award-gallery" ? "PHOTOS" : "RECORDS"}</span>
+          </div>
+          <div className="media-grid">
+            {items.map((m, i) => (
+              <MediaTile key={m.id} media={m} onOpen={() => onMedia(items, i)} />
+            ))}
+          </div>
+        </section>
+      ))}
       <button className="next-project" onClick={onNext}>
         阅读下一项目 <span>→</span>
       </button>

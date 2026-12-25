@@ -5,16 +5,29 @@
     "subtitle": "面向工业工具场景的多模态感知与自然语言交互智能体",
     "englishTitle": "INDUSTRIAL DIGITAL TWIN",
     "category": "工业智能体",
-    "summary": "将自然语言任务接入机器人仿真作业，连接 Agent、Unity 与 ROS/MoveIt，用执行状态和关键帧反馈支撑抓取、装箱与任务调整。",
+    "summary": "我负责 Agent 任务执行和 Unity 仿真联调。机械臂按自然语言指令抓取工件，系统用接触状态、目标格位和关键帧检查装箱结果。",
     "status": "仿真验证与交付",
     "period": "2026.07 至 2026.11",
     "role": "Agent 执行与数字孪生开发",
-    "achievement": "“挑战杯”揭榜挂帅专项赛 · 国家一等奖",
+    "achievement": "挑战杯「揭榜挂帅」专项赛 · 全国一等奖",
     "cover": "media/twin/sequence-poster-1920.webp",
     "coverAlt": "Unity 场景中的青色工业机械臂与蓝色分格箱",
     "coverPosition": "center 48%",
-    "tags": ["Agent", "数字孪生", "任务执行", "关键帧反馈"],
-    "stack": ["Unity 3D", "Python", "ROS Noetic", "MoveIt", "C#", "WebSocket", "Docker"],
+    "tags": [
+      "Agent",
+      "数字孪生",
+      "任务执行",
+      "关键帧反馈"
+    ],
+    "stack": [
+      "Unity 3D",
+      "Python",
+      "ROS Noetic",
+      "MoveIt",
+      "C#",
+      "WebSocket",
+      "Docker"
+    ],
     "background": "工业机器人在切换任务或遇到执行异常时，往往需要人工调整程序。项目将自然语言指令、现场状态与机器人执行连接起来，通过数字孪生环境预演抓放步骤，并用执行结果决定后续任务。",
     "teamIntro": "针对复杂工业环境下场景适应性不足、未知目标识别困难、自然语言指令理解受限及缺乏自主决策能力等问题，项目融合生成式数据增强、开放域视觉感知、智能体自主决策与数字孪生技术，研发面向工业工具场景的多模态感知与自然语言交互智能体。通过在虚拟仿真环境中引入执行反馈、失败反思与动态重规划机制，使智能体具备根据环境变化与作业状态自主调整任务、处理执行异常的能力。同时，结合工业机器人搭建虚实协同作业平台，集成自然语言指令解析、任务自主分解、虚拟任务预演与机器人运动规划，构建“感知—决策—执行—反馈”的虚实融合闭环作业架构。项目通过虚拟仿真与实体机械臂联调，实现零部件自主识别、抓取、分拣与装箱，为工业机器人由固定程序作业向自然语言驱动的柔性自主作业转变提供技术支撑。未来，团队将积极探索智能体在柔性装配、复杂工件操作及多机器人协同作业等场景中的应用，推动技术成果向实际工业生产转化。",
     "contributions": [
@@ -34,7 +47,7 @@
     "results": [
       "完成顺序装箱、指定格位放置、密集区域装箱与满箱自主停止等仿真任务联调。",
       "通过 ROS 接口测试、Agent 单元测试与 Unity 构建检查，交付可运行的仿真程序和配套服务。",
-      "团队获得国家一等奖；本页重点展示个人负责的任务执行、仿真验证与反馈交互工作。"
+      "团队获得挑战杯「揭榜挂帅」专项赛全国一等奖。"
     ],
     "features": [
       {
@@ -59,6 +72,85 @@
       "将关键帧与任务、阶段和场景版本关联，减少观测错配对决策的影响。"
     ],
     "scope": "个人工作覆盖 Unity 仿真抓放、ROS/MoveIt 联调与 Agent 任务执行反馈。本页四段视频均为 Unity 仿真录屏。团队另以易拉罐等大尺寸物体完成实机抓放与虚实联动演示；工业小零件完整实机装箱和多机器人协作仍需后续验证。",
+    "awardPhotos": [
+      {
+        "id": "twin-award-stage",
+        "type": "image",
+        "src": "media/twin/awards/stage-thumb.webp",
+        "full": "media/twin/awards/stage.webp",
+        "width": 2400,
+        "height": 1800,
+        "title": "领奖台合影",
+        "caption": "人工智能领域主擂台赛颁奖现场，团队成员展示荣誉证书和奖金牌。",
+        "alt": "人工智能领域主擂台赛颁奖现场，团队成员展示荣誉证书和奖金牌。"
+      },
+      {
+        "id": "twin-award-results",
+        "type": "image",
+        "src": "media/twin/awards/results-thumb.webp",
+        "full": "media/twin/awards/results.webp",
+        "width": 1706,
+        "height": 1279,
+        "title": "一等奖名单",
+        "caption": "颁奖大屏右上方列出厦门理工学院参赛项目。",
+        "alt": "颁奖大屏右上方列出厦门理工学院参赛项目。"
+      },
+      {
+        "id": "twin-award-ceremony",
+        "type": "image",
+        "src": "media/twin/awards/ceremony-thumb.webp",
+        "full": "media/twin/awards/ceremony.webp",
+        "width": 1586,
+        "height": 1438,
+        "title": "颁奖仪式",
+        "caption": "2026 年度中国青年科技创新“揭榜挂帅”擂台赛人工智能领域主擂台赛，上海徐汇。",
+        "alt": "2026 年度中国青年科技创新“揭榜挂帅”擂台赛人工智能领域主擂台赛，上海徐汇。"
+      },
+      {
+        "id": "twin-award-team",
+        "type": "image",
+        "src": "media/twin/awards/team-thumb.webp",
+        "full": "media/twin/awards/team.webp",
+        "width": 1706,
+        "height": 1279,
+        "title": "团队合影",
+        "caption": "团队在赛事背景板前合影。",
+        "alt": "团队在赛事背景板前合影。"
+      },
+      {
+        "id": "twin-award-frame",
+        "type": "image",
+        "src": "media/twin/awards/frame-thumb.webp",
+        "full": "media/twin/awards/frame.webp",
+        "width": 1706,
+        "height": 1279,
+        "title": "获奖留念",
+        "caption": "五名队员在会场合影框前展示荣誉证书。",
+        "alt": "五名队员在会场合影框前展示荣誉证书。"
+      },
+      {
+        "id": "twin-award-certificate",
+        "type": "image",
+        "src": "media/twin/awards/certificate-thumb.webp",
+        "full": "media/twin/awards/certificate.webp",
+        "width": 1800,
+        "height": 2400,
+        "title": "证书合影",
+        "caption": "两名队员在颁奖台上手持荣誉证书合影。",
+        "alt": "两名队员在颁奖台上手持荣誉证书合影。"
+      },
+      {
+        "id": "twin-award-outside",
+        "type": "image",
+        "src": "media/twin/awards/outside-thumb.webp",
+        "full": "media/twin/awards/outside.webp",
+        "width": 1800,
+        "height": 2400,
+        "title": "场外合影",
+        "caption": "队员们在赛场外的钟楼前自拍。",
+        "alt": "队员们在赛场外的钟楼前自拍。"
+      }
+    ],
     "media": [
       {
         "id": "twin-sequence",
@@ -300,7 +392,40 @@
         "width": 1920
       }
     ],
-    "coverFull": "media/twin/sequence-poster-full.webp"
+    "coverFull": "media/twin/sequence-poster-full.webp",
+    "flow": [
+      [
+        "任务拆解",
+        "自然语言指令",
+        "抓取与放置子任务",
+        "将任务目标和场景快照交给 Agent，明确要抓取的工件和目标格位。"
+      ],
+      [
+        "指令传输",
+        "子任务与场景状态",
+        "执行指令与回执",
+        "我通过 WebSocket 对接 Agent 和 Unity，传递任务、场景快照与执行回执。"
+      ],
+      [
+        "轨迹规划",
+        "工件与目标位姿",
+        "抓放轨迹",
+        "我在 Unity 和 ROS 之间转换坐标，调用 MoveIt 规划服务，分阶段执行轨迹。"
+      ],
+      [
+        "抓放校验",
+        "夹爪接触与工件位置",
+        "抓取、抬升与放置结果",
+        "我检查双指接触、工件是否抬升以及是否进入目标格位，避免只凭规划成功判定装箱完成。"
+      ],
+      [
+        "观测反馈",
+        "关键帧与状态数据",
+        "复核依据与后续任务",
+        "我用同一次采集的 ID 配对图像和状态，供 Agent 分析异常、调整后续任务。"
+      ]
+    ],
+    "shortTitle": "工业机器人"
   },
   {
     "slug": "smart-glasses",
@@ -316,8 +441,20 @@
     "cover": "media/glasses/prototype-1920.webp",
     "coverAlt": "演示文稿中的白色智能眼镜硬件原型实拍",
     "coverPosition": "center 48%",
-    "tags": ["多模态交互", "可穿戴设备", "计算机视觉"],
-    "stack": ["ESP32", "WebSocket", "HTTP", "Python", "IMU", "YOLOE", "Qwen-VL"],
+    "tags": [
+      "多模态交互",
+      "可穿戴设备",
+      "计算机视觉"
+    ],
+    "stack": [
+      "ESP32",
+      "WebSocket",
+      "HTTP",
+      "Python",
+      "IMU",
+      "YOLOE",
+      "Qwen-VL"
+    ],
     "background": "面向视障人群的环境感知与物品查找需求，团队搭建智能眼镜原型，连接设备采集、云端分析和语音反馈，并设计面向不同辅助场景的多智能体服务。",
     "contributions": [
       {
@@ -609,7 +746,146 @@
         "width": 1920
       }
     ],
-    "coverFull": "media/glasses/prototype-full.webp"
+    "coverFull": "media/glasses/prototype-full.webp",
+    "shortTitle": "智能眼镜"
+  },
+  {
+    "slug": "rpa-inspection",
+    "code": "RP",
+    "shortTitle": "RPA 巡检",
+    "title": "RPA 巡检 Agent",
+    "subtitle": "从分散的运行日志中识别异常批次，跟踪恢复情况。",
+    "englishTitle": "RPA OPERATIONS",
+    "category": "运维自动化",
+    "status": "实习项目 · 脱敏展示",
+    "period": "2026.07 至 2026.09",
+    "role": "AI 应用开发实习生",
+    "achievement": "定时巡检与自动报告",
+    "summary": "我把逐项查询日志的工作改成定时巡检。Python 识别运行批次，规则判断异常和恢复，模型只读取脱敏摘要。",
+    "stack": [
+      "Python",
+      "Elasticsearch",
+      "SQLite",
+      "Jinja2"
+    ],
+    "tags": [
+      "RPA",
+      "Agent",
+      "自动化巡检"
+    ],
+    "background": "人工逐项查看运行日志时，很难同时判断哪次运行出了问题、此前的问题是否已恢复。我把检查单位从单条日志改成一次完整运行。",
+    "flow": [
+      [
+        "采集",
+        "定时巡检任务",
+        "清洗后的事件",
+        "用 Python 查询 Elasticsearch，清洗事件并按设备分组。"
+      ],
+      [
+        "批次识别",
+        "按时间排列的事件",
+        "运行批次",
+        "根据起止关键词匹配一次运行的边界，把分散的日志整理为可追溯的批次。"
+      ],
+      [
+        "状态判断",
+        "运行批次与历史状态",
+        "异常及恢复状态",
+        "用 SQLite 保留历史状态，按规则区分失败、超时、未运行与恢复。"
+      ],
+      [
+        "报告生成",
+        "规则判定结果",
+        "HTML 报告与脱敏摘要",
+        "Jinja2 生成报告，模型仅接收脱敏摘要。即使关闭模型，规则模块也能独立完成巡检。"
+      ]
+    ],
+    "features": [
+      {
+        "title": "采集",
+        "text": "用 Python 查询 Elasticsearch，清洗事件并按设备分组。"
+      },
+      {
+        "title": "批次识别",
+        "text": "根据起止关键词匹配一次运行的边界，把分散的日志整理为可追溯的批次。"
+      },
+      {
+        "title": "状态判断",
+        "text": "用 SQLite 保留历史状态，按规则区分失败、超时、未运行与恢复。"
+      },
+      {
+        "title": "报告生成",
+        "text": "Jinja2 生成报告，模型仅接收脱敏摘要。即使关闭模型，规则模块也能独立完成巡检。"
+      }
+    ],
+    "contributions": [
+      {
+        "title": "还原运行批次",
+        "text": "采集并清洗事件，按设备和起止关键词重建运行过程。"
+      },
+      {
+        "title": "跟踪异常恢复",
+        "text": "用 SQLite 保存历史状态，区分新异常与已恢复的问题。"
+      },
+      {
+        "title": "自动生成报告",
+        "text": "把巡检封装为可复用的 Skill，配置定时调度、HTML 报告生成与消息推送。"
+      }
+    ],
+    "results": [
+      "完成每日定时巡检、运行批次追溯与报告推送。",
+      "关闭模型后，巡检规则和报告生成仍可独立运行。"
+    ],
+    "highlights": [
+      "由规则判定异常，模型只处理脱敏摘要。",
+      "保留历史状态，避免把已经恢复的异常当作当前故障。"
+    ],
+    "scope": "报告样例沿用 C2 审计简报的布局，使用虚构单位和模拟事件。统计数字仅用于说明界面与处理流程，不代表实际业务表现。",
+    "media": [
+      {
+        "id": "inspection-overview",
+        "type": "image",
+        "src": "media/inspection-overview.png",
+        "title": "巡检审计简报",
+        "caption": "模拟数据 · 查看运行异常、未运行单位、最后批次状态和模块健康度。",
+        "alt": "模拟数据 · 查看运行异常、未运行单位、最后批次状态和模块健康度。",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "id": "inspection-issues",
+        "type": "image",
+        "src": "media/inspection-issues.png",
+        "title": "异常定位与证据复核",
+        "caption": "模拟数据 · 从优先处理任务定位到失败或超时的批次，核对事件时间与错误类型。",
+        "alt": "模拟数据 · 从优先处理任务定位到失败或超时的批次，核对事件时间与错误类型。",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "id": "inspection-pipeline",
+        "type": "image",
+        "src": "media/inspection-pipeline.svg",
+        "title": "巡检处理流程",
+        "caption": "从事件采集、批次还原到规则判断、报告生成和摘要分析。",
+        "alt": "从事件采集、批次还原到规则判断、报告生成和摘要分析。",
+        "width": 1440,
+        "height": 810
+      },
+      {
+        "id": "inspection-state",
+        "type": "image",
+        "src": "media/inspection-state.svg",
+        "title": "异常恢复判定",
+        "caption": "模拟批次 · 对照历史状态与本次结果，区分新增异常、持续异常和已恢复任务。",
+        "alt": "模拟批次 · 对照历史状态与本次结果，区分新增异常、持续异常和已恢复任务。",
+        "width": 1440,
+        "height": 810
+      }
+    ],
+    "cover": "media/inspection-overview.png",
+    "coverAlt": "模拟数据 · 查看运行异常、未运行单位、最后批次状态和模块健康度。",
+    "report": "inspection-demo.html"
   },
   {
     "slug": "bone-court",
@@ -729,6 +1005,7 @@
         "width": 1152,
         "height": 648
       }
-    ]
+    ],
+    "shortTitle": "骸骨王庭"
   }
 ]

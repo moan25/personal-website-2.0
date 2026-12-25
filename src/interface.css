@@ -256,6 +256,15 @@
   grid-template-columns: 1fr 1fr;
   gap: 24px 18px;
 }
+.award-gallery .media-tile:first-child {
+  grid-column: 1 / -1;
+}
+.award-gallery .media-thumb {
+  aspect-ratio: 4 / 3;
+}
+.award-gallery .media-thumb:has(.portrait) {
+  aspect-ratio: 3 / 4;
+}
 .media-tile {
   padding: 0;
   text-align: left;

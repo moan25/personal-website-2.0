@@ -2,7 +2,10 @@
   "name": "梁子恒的项目档案",
   "owner": "梁子恒",
   "englishName": "PROJECT ARCHIVE",
-  "headline": ["AI 应用开发", "与智能体实践"],
+  "headline": [
+    "AI 应用开发",
+    "与智能体实践"
+  ],
   "intro": "厦门理工学院人工智能专业，2027 届。关注 Agent 任务执行、多模态交互与机器人数字孪生，也用 Godot 制作了可在线试玩的动作游戏《骸骨王庭》。",
   "featuredProject": "digital-twin",
   "about": "我主要参与 AI 应用与智能体系统开发，负责过机器人仿真抓放、任务执行与观测反馈，以及智能眼镜的硬件接入和端云通信。课余我也用 Godot 和 AI 一起制作横版动作游戏《骸骨王庭》，从试玩中找出问题，再调整角色动作和战斗节奏。",
@@ -21,5 +24,9 @@
       "title": "工程验证与交付",
       "text": "使用 Python、C# 完成接口与应用开发，结合测试、运行日志和场景演示检查结果，整理 Docker 服务与可运行交付包。"
     }
-  ]
+  ],
+  "email": "2564795236@qq.com",
+  "website": "https://moan25.github.io/personal-website-2.0",
+  "github": "https://github.com/moan25",
+  "resume": "liang-ziheng.pdf"
 }

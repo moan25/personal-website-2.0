@@ -1,4 +1,5 @@
-export default function About({ projects, site }) {
+import Contact from "../components/Contact.jsx";
+export default function About({ projects, site, onMedia }) {
   return (
     <main className="page about">
       <div className="page-heading">
@@ -11,6 +12,19 @@ export default function About({ projects, site }) {
         <section>
           <h2>AI 应用与智能体开发</h2>
           <p>{site.about}</p>
+          <h2>经历与荣誉</h2>
+          <ol className="timeline">
+            <li><time>2023.09</time>厦门理工学院 · 人工智能本科入学</li>
+            {[...projects].sort((a,b) => a.period.localeCompare(b.period)).map(p =>
+              <li key={p.slug}>
+                <time>{p.period}</time>
+                <a href={"#/project/" + p.slug}>{p.title} ↗</a>
+                <p>{p.role} · {p.achievement}</p>
+                {p.awardPhotos && <button onClick={() => onMedia(p.awardPhotos)}>
+                  <img src={p.awardPhotos[0].src} alt="查看全国一等奖领奖合影及全部获奖照片" loading="lazy" />
+                </button>}
+              </li>)}
+          </ol>
           <h2>我在项目中做什么</h2>
           <div className="feature-list">
             {site.capabilities.map((entry) => (
@@ -34,6 +48,7 @@ export default function About({ projects, site }) {
           </div>
         </section>
         <aside>
+          <section><h2>联系我</h2><Contact site={site} /></section>
           <section>
             <h2>阅读项目</h2>
             <p>
@@ -43,7 +58,7 @@ export default function About({ projects, site }) {
           <section>
             <h2>影像说明</h2>
             <p>
-              影像来自项目原始录屏、实物照片与演示文稿。机器人装箱视频为 Unity 仿真，眼镜视频为硬件原型演示，《骸骨王庭》展示游戏实机画面。完整验证范围见各项目页。
+              影像包括项目录屏、实物照片、获奖合影与流程图。巡检项目展示流程图和使用模拟数据生成的报告样例。机器人装箱视频为 Unity 仿真，眼镜视频为硬件原型演示，《骸骨王庭》展示游戏实机画面。完整验证范围见各项目页。
             </p>
           </section>
           <section>

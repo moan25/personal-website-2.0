@@ -1,4 +1,4 @@
-param([switch]$NoBrowser, [int]$Port = 5174)
+param([switch]$NoBrowser, [int]$Port = 5175)
 $ErrorActionPreference = 'Stop'
 $taskProject = Split-Path -Parent $PSScriptRoot
 $taskUrl = "http://127.0.0.1:$Port/"
@@ -20,7 +20,7 @@ try {
     }
     $taskHealth = $null
     try {$taskHealth=Invoke-RestMethod ($taskUrl+'__portfolio/health') -TimeoutSec 2} catch {}
-    if ($taskHealth -and $taskHealth.root -eq $taskProject -and $taskHealth.app -eq 'fieldnotes-portfolio-v2') {
+    if ($taskHealth -and $taskHealth.root -eq $taskProject -and $taskHealth.app -eq 'fieldnotes-portfolio-v3') {
         Write-Output $taskUrl
         if (!$NoBrowser){Start-Process $taskUrl}
         exit 0

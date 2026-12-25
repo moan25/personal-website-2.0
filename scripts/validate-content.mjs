@@ -11,6 +11,7 @@ const site = JSON.parse(
   fs.readFileSync(path.join(publicDir, "content/site.json"), "utf8"),
 );
 const errors = [];
+
 const slugs = new Set();
 const ids = new Set();
 let checkedAssets = 0;
@@ -30,6 +31,8 @@ function asset(p) {
     errors.push(`媒体不存在或为空: ${p}`);
   checkedAssets++;
 }
+asset(site.resume);
+asset("website-qr.svg");
 if (!site.name || !Array.isArray(site.headline) || !site.headline.length)
   errors.push("网站名称或首页标题缺失");
 for (const key of ["owner", "intro", "about", "education", "focus"])
@@ -74,6 +77,7 @@ for (const project of projects) {
       project.results.some((entry) => typeof entry !== "string" || !entry.trim()))
     errors.push(`${project.slug}: 项目成果缺失或无效`);
   asset(project.cover);
+  if (project.report) asset(project.report);
   if (project.play) asset(project.play);
   if (project.coverFull) asset(project.coverFull);
   for (const v of project.coverVariants || []) {
@@ -83,7 +87,7 @@ for (const project of projects) {
   for (const feature of project.features || [])
     if (!feature.title || !feature.text)
       errors.push(`${project.slug}: 功能缺少标题或正文`);
-  for (const item of project.media || []) {
+  for (const item of [...(project.media || []), ...(project.awardPhotos || [])]) {
     if (!item.id || ids.has(item.id))
       errors.push(`媒体 id 缺失或重复: ${item.id}`);
     ids.add(item.id);

@@ -122,12 +122,27 @@ export class ArchiveEngine {
         this.canvas.removeEventListener(event, fn, options),
       );
     };
+    this.hover = { value: 0, velocity: 0 };
+    const hover = (over) => {
+      if (over !== this.over) {
+        this.over = over;
+        this.canvas.style.cursor = over ? "pointer" : "";
+        this.invalidate();
+      }
+    };
+    listen("pointerleave", () => hover(false));
     listen("pointerdown", (e) => {
       if (e.button !== 0) return;
       this.down = { x: e.clientX, y: e.clientY, time: performance.now() };
       this.origin = { yaw: this.yaw, pitch: this.pitch };
     });
     listen("pointermove", (e) => {
+      if (!this.down && !getProps().detail && e.pointerType === "mouse") {
+        const rect = this.canvas.getBoundingClientRect();
+        this.pointer.set(2 * (e.clientX - rect.left) / rect.width - 1, 1 - 2 * (e.clientY - rect.top) / rect.height);
+        this.raycaster.setFromCamera(this.pointer, this.camera);
+        hover(this.raycaster.intersectObject(this.groups.find(g => !g.userData.offsetLane && !g.userData.offsetRow), true).length > 0);
+      }
       if (this.down && getProps().detail) {
         this.yaw = this.origin.yaw + (e.clientX - this.down.x) * 0.006;
         this.pitch = T.MathUtils.clamp(
@@ -167,6 +182,7 @@ export class ArchiveEngine {
       if (hits[0]) {
         let g = hits[0].object;
         while (g.parent && g.parent !== this.scene) g = g.parent;
+        if (!g.userData.offsetLane && !g.userData.offsetRow) return props.onOpen();
         props.onSelect("cell", { lane: g.userData.lane, row: g.userData.row });
       }
     });
@@ -247,8 +263,9 @@ export class ArchiveEngine {
     damp(this.lift, props.detail ? 1 : 0, props.reduced ? 1000 : 5.5, dt);
     damp(this.slide, 0, props.reduced ? 1000 : 7, dt);
     damp(this.travel, 0, props.reduced ? 1000 : 7, dt);
+    damp(this.hover, this.over && !props.reduced && !props.detail ? 0.32 : 0, 10, dt);
     const d = this.lift.value;
-    const narrow = this.width < 760;
+    const narrow = this.width <= 700;
     const light = props.theme !== "dark";
     this.body.color.set(light ? 0xe3e1d9 : 0x38433d);
     this.edge.color.set(light ? 0xb9bcb4 : 0x64766c);
@@ -265,14 +282,15 @@ export class ArchiveEngine {
         ? 0
         : selectionWave(Math.abs(r) + Math.abs(c) * 2, this.phase);
       const shoulder = (0.46 * Math.exp(-(r * r) / 10)) / (1 + Math.abs(c));
+      g.scale.setScalar(selected ? 1.25 + (1-d) * 0.37 : 0.96);
       g.position.set(
-        c * 5.35 + this.slide.value,
-        shoulder + wave + (selected ? 2.2 + d * 3.35 : 0),
-        r * 0.75 + this.travel.value,
+        c * 5.15 + this.slide.value,
+        shoulder + wave + (selected ? 3.3 + d * 2.25 + this.hover.value : 0),
+        r * 0.62 + this.travel.value,
       );
       g.rotation.set(
         selected ? this.pitch * d : 0,
-        selected ? this.yaw * d : 0,
+        selected ? this.yaw * d + 0.3 * (1-d) : 0,
         0,
       );
       const texture =
@@ -295,12 +313,12 @@ export class ArchiveEngine {
     const from = new T.Vector3(19, 13, 22),
       to = new T.Vector3(2.6, 7.6, 21 * this.distance);
     this.camera.position.copy(from.lerp(to, d));
-    const target = new T.Vector3(narrow ? 0 : 3.2, 1.4, 0).lerp(
+    const target = new T.Vector3(narrow ? 0 : 4.5, narrow ? 2.15 : 3.05, 0).lerp(
       new T.Vector3(narrow ? 0 : 5.8, 5.8, 0),
       d,
     );
     this.camera.lookAt(target);
-    this.camera.fov = narrow ? 48 : 32;
+    this.camera.fov = narrow ? 44 : Math.max(32, Math.min(55, 43 / this.camera.aspect));
     this.camera.updateProjectionMatrix();
     this.renderer.render(this.scene, this.camera);
   };

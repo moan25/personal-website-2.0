@@ -114,7 +114,7 @@ export function MediaTile({ media, onOpen, projectTitle }) {
       <div
         className={`media-thumb ${media.fit === "contain" ? "fit-contain" : ""}`}
       >
-        <SafeImage media={thumb} />
+        <SafeImage media={thumb} className={thumb.height > thumb.width ? "portrait" : undefined} />
         <span className="media-kind">
           {media.type === "video" ? "▷ 视频" : "↗ 图片"}
         </span>

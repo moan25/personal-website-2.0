@@ -4,4 +4,5 @@ import App from "./App.jsx";
 import "./styles.css";
 import "./interface.css";
 import "./responsive.css";
+import "./portfolio.css";
 createRoot(document.getElementById("root")).render(<App />);
